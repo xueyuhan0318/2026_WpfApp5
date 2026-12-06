@@ -5,7 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:_2026_WpfApp5"
         mc:Ignorable="d"
-        Title="MainWindow" Height="450" Width="800">
+        Title="2026WPF選課系統" Height="450" Width="800">
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="50"/>
@@ -33,12 +33,18 @@
                 </TreeView>
             </TabItem>
             <TabItem Header="所有課程">
-                <ListBox x:Name="CourseListBox" Background="#FFF2E7F5">
+                <ListBox x:Name="CourseListBox" Background="#FFEDDAED">
                     
                 </ListBox>
             </TabItem>
         </TabControl>
-
-
+        <StackPanel Grid.Row="1" Grid.Column="1">
+            <Button x:Name="AddCourseButton" Content="選課" Width="50" Height="30" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,50,0,0"/>
+            <Button x:Name="DeleteCourseButton" Content="退選" Width="50" Height="30" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,20,0,0"/>
+            <Button x:Name="SaveCourseButton" Content="存檔" Width="50" Height="30" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,20,0,0"/>
+        </StackPanel>
+        <ListView Grid.Row="1" Grid.Column="4" Background="#FFEEE0F7">
+            
+        </ListView>
     </Grid>
 </Window>
