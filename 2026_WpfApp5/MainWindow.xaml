@@ -17,9 +17,27 @@
             <ColumnDefinition Width="100"/>
             <ColumnDefinition Width="500*"/>
         </Grid.ColumnDefinitions>
-        <StackPanel Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="3" Background="#FFEAE7C6" VerticalAlignment="Center">
-            <Label Content="學生" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="50,0,0,0"/>
+        <StackPanel Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="3" Background="#FFF7F6E0" Orientation="Horizontal">
+            <Label Content="學生" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="55,0,0,0" FontSize="16" FontWeight="Bold"/>
+            <ComboBox x:Name="StudentComboBox" Width="300" HorizontalAlignment="Left" VerticalAlignment="Center" Height="30" Margin="30,0,0,0"/>
         </StackPanel>
+        <StatusBar Grid.Row="2" Grid.ColumnSpan="3">
+            <StatusBarItem>
+                <TextBlock x:Name="StatusTextBlock" Width="300" Height="28" HorizontalAlignment="Left" VerticalAlignment="Center"/>
+            </StatusBarItem>
+        </StatusBar>
+        <TabControl Grid.Row="1" Margin="3,3,3,3">
+            <TabItem Header="以教師分類課程">
+                <TreeView x:Name="TeacherTreeView" Background="#FFD5E5F3">
+                    
+                </TreeView>
+            </TabItem>
+            <TabItem Header="所有課程">
+                <ListBox x:Name="CourseListBox" Background="#FFF2E7F5">
+                    
+                </ListBox>
+            </TabItem>
+        </TabControl>
 
 
     </Grid>
