@@ -19,7 +19,7 @@
         </Grid.ColumnDefinitions>
         <StackPanel Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="3" Background="#FFF7F6E0" Orientation="Horizontal">
             <Label Content="學生" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="55,0,0,0" FontSize="16" FontWeight="Bold"/>
-            <ComboBox x:Name="StudentComboBox" Width="300" HorizontalAlignment="Left" VerticalAlignment="Center" Height="30" Margin="30,0,0,0"/>
+            <ComboBox x:Name="StudentComboBox" Width="300" HorizontalAlignment="Left" VerticalAlignment="Center" Height="30" Margin="30,0,0,0" FontSize="16"/>
         </StackPanel>
         <StatusBar Grid.Row="2" Grid.ColumnSpan="3">
             <StatusBarItem>
@@ -34,14 +34,18 @@
             </TabItem>
             <TabItem Header="所有課程">
                 <ListBox x:Name="CourseListBox" Background="#FFEDDAED">
-                    
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
                 </ListBox>
             </TabItem>
         </TabControl>
         <StackPanel Grid.Row="1" Grid.Column="1">
-            <Button x:Name="AddCourseButton" Content="選課" Width="50" Height="30" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,50,0,0"/>
-            <Button x:Name="DeleteCourseButton" Content="退選" Width="50" Height="30" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,20,0,0"/>
-            <Button x:Name="SaveCourseButton" Content="存檔" Width="50" Height="30" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,20,0,0"/>
+            <Button x:Name="AddCourseButton" Content="選課" Width="50" Height="30" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,50,0,0" FontSize="16"/>
+            <Button x:Name="DeleteCourseButton" Content="退選" Width="50" Height="30" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,20,0,0" FontSize="16"/>
+            <Button x:Name="SaveCourseButton" Content="存檔" Width="50" Height="30" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,20,0,0" FontSize="16"/>
         </StackPanel>
         <ListView Grid.Row="1" Grid.Column="4" Background="#FFEEE0F7">
             
