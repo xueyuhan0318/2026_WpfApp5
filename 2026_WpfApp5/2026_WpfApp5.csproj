@@ -9,4 +9,12 @@
     <UseWPF>true</UseWPF>
   </PropertyGroup>
 
+  <ItemGroup>
+    <None Remove="teacher.jpg" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="teacher.jpg" />
+  </ItemGroup>
+
 </Project>

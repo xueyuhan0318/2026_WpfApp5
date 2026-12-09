@@ -34,11 +34,7 @@
             </TabItem>
             <TabItem Header="所有課程">
                 <ListBox x:Name="CourseListBox" Background="#FFEDDAED">
-                    <ListBox.ItemTemplate>
-                        <DataTemplate>
-                            
-                        </DataTemplate>
-                    </ListBox.ItemTemplate>
+                    
                 </ListBox>
             </TabItem>
         </TabControl>
