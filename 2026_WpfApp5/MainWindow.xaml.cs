@@ -56,5 +56,10 @@ namespace _2026_WpfApp5
             }
             CourseListBox.ItemsSource = courses;
         }
+
+        private void CourseListBox_SelectionChanged(object sender, System.Windows.Controls.SelectionChangedEventArgs e)
+        {
+
         }
+    }
     }
