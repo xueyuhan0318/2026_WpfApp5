@@ -93,5 +93,33 @@ namespace _2026_WpfApp5
                 StatusTextBlock.Text = $"已選擇課程: {selectedCourse.CourseName}";
             }
         }
+
+        private void AddCourseButton_Click(object sender, RoutedEventArgs e)
+        {
+            if (selectedStudent == null || selectedCourse == null)
+            {
+                MessageBox.Show("請先選擇學生和課程！", "錯誤", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+            else
+            {
+                Record newRecord = new Record
+                {
+                    SelectedStudent = selectedStudent,
+                    SelectedCourse = selectedCourse,
+                };
+
+                foreach (Record r  in records)
+                {
+                    if (r.Equals(newRecord))
+                    {
+                        MessageBox.Show("該學生已選擇此課程！", "錯誤", MessageBoxButton.OK, MessageBoxImage.Error);
+                        return;
+                    }
+                }
+                records.Add(newRecord);
+                RecordListView.ItemsSource = records;
+                RecordListView.Items.Refresh();
+            }
+        }
     }
     }
