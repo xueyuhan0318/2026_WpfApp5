@@ -121,5 +121,28 @@ namespace _2026_WpfApp5
                 RecordListView.Items.Refresh();
             }
         }
+
+        private void DeleteCourseButton_Click(object sender, RoutedEventArgs e)
+        {
+            if (selectedRecord != null)
+            {
+                records.Remove(selectedRecord);
+                RecordListView.ItemsSource = records;
+                RecordListView.Items.Refresh();
+            }
+            else
+            {
+                MessageBox.Show("請先選擇要刪除的紀錄！", "錯誤", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+        }
+
+        private void RecordListView_SelectionChanged(object sender, System.Windows.Controls.SelectionChangedEventArgs e)
+        {
+            selectedRecord = RecordListView.SelectedItem as Record;
+            if (selectedRecord != null)
+            {
+                StatusTextBlock.Text = $"已選擇紀錄: {selectedRecord.SelectedStudent.StudentName} - {selectedRecord.SelectedCourse.CourseName}";
+            }
+        }
     }
     }
