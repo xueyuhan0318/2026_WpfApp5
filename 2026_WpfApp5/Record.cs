@@ -4,7 +4,7 @@
     {
         public Student SelectedStudent { get; set; }
         public Course SelectedCourse { get; set; }
-        public bool Equal(Record record)
+        public bool Equals(Record record)
         {
             return SelectedStudent.StudentID == record.SelectedStudent.StudentID && 
                    SelectedCourse.CourseName == record.SelectedCourse.CourseName;        
