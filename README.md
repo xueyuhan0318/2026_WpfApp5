@@ -3,27 +3,23 @@
 ## ver1
 
 ### 專案簡介
-這是一個使用 C# 與 WPF (Windows Presentation Foundation) 開發的桌面版學生選課系統（命名空間：`_2026_WpfApp5`）。本版本（ver1）已完成資料模型建置、主視窗介面排版，以及預設學生、教師與課程資料的初始化載入[cite: 1, 2, 3, 4, 5, 6]。
-
----
+這是一個使用 C# 與 WPF (Windows Presentation Foundation) 開發的桌面版學生選課系統（命名空間：`_2026_WpfApp5`）。本版本（ver1）已完成資料模型建置、主視窗介面排版，以及預設學生、教師與課程資料的初始化載入。
 
 ### 專案檔案架構
 
 | 檔案名稱 | 說明 |
 | :--- | :--- |
-| `MainWindow.xaml` | 主視窗 UI 介面設計，包含學生下拉選單、課程分類分頁（依教師分類 / 所有課程）、操作按鈕（選課 / 退選 / 存檔）、已選課程清單及狀態列[cite: 2]。 |
-| `MainWindow.xaml.cs` | 主視窗後端邏輯，負責初始化預設的學生、教師與課程資料，並將資料繫結至畫面元件[cite: 3]。 |
-| `Student.cs` | 學生資料模型，包含學號（`StudentID`）與姓名（`StudentName`），並覆寫 `ToString()` 以供下拉選單顯示[cite: 5]。 |
-| `Teacher.cs` | 教師資料模型，包含教師姓名（`TeacherName`）與該教師的授課清單（`TeachingCourses`）[cite: 6]。 |
-| `Course.cs` | 課程資料模型，包含課程名稱（`CourseName`）、必選修類別（`Type`）、學分數（`Point`）、開課班級（`OpeningClass`）及授課教師（`Tutor`）[cite: 1]。 |
-| `Record.cs` | 選課紀錄模型，用於關聯所選學生（`SelectedStudent`）與所選課程（`SelectedCourse`）[cite: 4]。 |
+| `MainWindow.xaml` | 主視窗 UI 介面設計，包含學生下拉選單、課程分類分頁（依教師分類 / 所有課程）、操作按鈕（選課 / 退選 / 存檔）、已選課程清單及狀態列。 |
+| `MainWindow.xaml.cs` | 主視窗後端邏輯，負責初始化預設的學生、教師與課程資料，並將資料繫結至畫面元件。 |
+| `Student.cs` | 學生資料模型，包含學號（`StudentID`）與姓名（`StudentName`），並覆寫 `ToString()` 以供下拉選單顯示。 |
+| `Teacher.cs` | 教師資料模型，包含教師姓名（`TeacherName`）與該教師的授課清單（`TeachingCourses`）。 |
+| `Course.cs` | 課程資料模型，包含課程名稱（`CourseName`）、必選修類別（`Type`）、學分數（`Point`）、開課班級（`OpeningClass`）及授課教師（`Tutor`）。 |
+| `Record.cs` | 選課紀錄模型，用於關聯所選學生（`SelectedStudent`）與所選課程（`SelectedCourse`）。 |
 
----
+### 內建預設資料
 
-### 目前功能與預設資料
-
-* **學生資料（`StudentComboBox`）**：啟動時自動載入 3 位預設學生（陳小明、王小明、吳小明）並預設選取第一位[cite: 3]。
-* **教師與課程資料（`CourseListBox`）**：內建 3 位教師（陳定宏、李育強、林怡君）及共 9 門必修課程，目前已完成「所有課程」列表的資料繫結[cite: 3]。
+* **學生資料（`StudentComboBox`）**：啟動時自動載入 3 位預設學生（`5B3G0001 陳小明`、`5B3G0002 王小明`、`5B3G0003 吳小明`）並預設選取第一位。
+* **教師與課程資料（`CourseListBox`）**：內建 3 位教師及共 9 門必修課程，完成「所有課程」列表的基礎資料繫結。
 
 | 授課教師 | 課程名稱 | 開課班級 | 學分數 | 類別 |
 | :--- | :--- | :--- | :---: | :---: |
@@ -35,13 +31,18 @@
 | 李育強 | 線性代數 | 資工二丙 | 3 | 必修 |
 | 林怡君 | 程式設計 | 資工一丙 | 3 | 必修 |
 | 林怡君 | 資料庫系統 | 資工二丙 | 3 | 必修 |
-| 林怡君 | 作業系統 | 資工二丙 | 3 | 必修 |[cite: 3]
+| 林怡君 | 作業系統 | 資工二丙 | 3 | 必修 |
 
 ---
 
-### 後續開發待辦（TODO）
+## ver2
 
-- [ ] **以教師分類課程（`TeacherTreeView`）**：設定階層式資料範本（`HierarchicalDataTemplate`）以樹狀結構顯示各教師及其授課清單[cite: 2, 3, 6]。
-- [ ] **課程顯示格式**：為 `Course.cs` 覆寫 `ToString()` 或設定 `DataTemplate`，讓「所有課程」列表能完整顯示課名、教師與學分（目前未覆寫會顯示類別名稱 `_2026_WpfApp5.Course`）[cite: 1, 2, 3]。
-- [ ] **選課 / 退選功能**：實作 `AddCourseButton` 與 `DeleteCourseButton` 點擊事件，將選課紀錄加入 `records` 並顯示於右側 `ListView`[cite: 2, 3, 4]。
-- [ ] **存檔與狀態提示**：實作 `SaveCourseButton` 匯出選課結果（如 JSON 或 CSV），並透過底部 `StatusTextBlock` 顯示操作訊息[cite: 2]。
+### 版本更新重點
+* **視窗版面擴充**：視窗標題更新為 `2026WPF選課系統 ver2`，解析度調整為 `1200 x 800` 以容納更完整的課程與選課資訊。
+* **樹狀課程分類 (`TeacherTreeView`)**：透過 `HierarchicalDataTemplate` 與 `DataTemplate` 綁定教師與授課清單，支援展開檢視各教師的開課數量與詳細課程資訊（含 `/teacher.png` 與 `/course.png` 圖示）。
+* **課程清單視覺化 (`CourseListBox`)**：為「所有課程」分頁建立雙行式 `DataTemplate`，清楚呈現授課教師、開課班級、課程名稱、必選修類別與學分數。
+* **即時狀態列回饋 (`StatusTextBlock`)**：選取學生、教師或課程時，底部狀態列會即時顯示當前選取項目。
+* **核心選課功能與防呆機制 (`AddCourseButton`)**：
+  * 支援從「以教師分類課程」或「所有課程」中挑選課程並加入右側選課清單（`RecordListView`）。
+  * 在 `Record.cs` 中實作 `Equals` 方法比對學號與課程名稱，避免同一位學生重複選修相同課程；若未選取學生/課程或重複選課，會跳出錯誤提示視窗（`MessageBox`）。
+* **選課紀錄表格 (`RecordListView`)**：右側清單升級為 `GridView` 表格，分欄顯示「學號、姓名、課程名稱、開課班級、類別、學分」。
