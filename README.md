@@ -3,7 +3,7 @@
 ## ver1
 
 ### 專案簡介
-這是一個使用 C# 與 WPF (Windows Presentation Foundation) 開發的桌面版學生選課系統（命名空間：`_2026_WpfApp5`）。本版本（ver1）已完成資料模型建置、主視窗介面排版，以及預設學生、教師與課程資料的初始化載入。
+這是一個使用 C# 與 WPF (Windows Presentation Foundation) 開發的桌面版學生選課系統（命名空間：`_2026_WpfApp5`）。本版本（ver1）已完成資料模型建置、主視窗介面排版，以及預設學生、教師與課程資料的初始化載入
 
 ### 專案檔案架構
 
@@ -46,3 +46,17 @@
   * 支援從「以教師分類課程」或「所有課程」中挑選課程並加入右側選課清單（`RecordListView`）。
   * 在 `Record.cs` 中實作 `Equals` 方法比對學號與課程名稱，避免同一位學生重複選修相同課程；若未選取學生/課程或重複選課，會跳出錯誤提示視窗（`MessageBox`）。
 * **選課紀錄表格 (`RecordListView`)**：右側清單升級為 `GridView` 表格，分欄顯示「學號、姓名、課程名稱、開課班級、類別、學分」。
+
+---
+
+## ver3
+
+### 版本更新重點
+* **視窗標題更新**：主視窗標題更新為 `2026WPF選課系統 ver3`。
+* **選課紀錄選取與狀態顯示 (`RecordListView_SelectionChanged`)**：點擊右側 `RecordListView` 中的選課紀錄時，會記錄當前選取項目（`selectedRecord`），並於底部狀態列即時顯示「`已選擇紀錄: [學生姓名] - [課程名稱]`」。
+* **退選功能 (`DeleteCourseButton_Click`)**：
+  * 實作「退選」按鈕點擊事件，可將已選取的選課紀錄從 `records` 清單中移除並即時刷新右側表格。
+  * 若尚未選取任何紀錄即點擊退選，會跳出錯誤提示視窗（`MessageBox`：「請先選擇要刪除的紀錄！」）。
+* **JSON 檔案匯出存檔 (`SaveCourseButton_Click`)**：
+  * 透過 `SaveFileDialog` 提供存檔對話框（預設副檔名為 `.json`，標題為「儲存課程紀錄」）。
+  * 使用 `System.Text.Json` 序列化所有選課紀錄，並設定 `UnicodeRanges.All`（確保中文字元正常輸出不轉碼）、`WriteIndented = true`（格式化縮排）以及 `ReferenceHandler.IgnoreCycles`（避免 `Teacher` 與 `Course` 雙向關聯造成循環參考例外）。
